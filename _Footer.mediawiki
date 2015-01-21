@@ -1,0 +1,3 @@
+English Pages: [[Home|Main Page]] | [[Usage of Zeynep]] | [[Zeynep Configuration File ]]
+
+Turkish Pages: [[Ana Sayfa]] | [[Zeynep Kullanımı]] | [[Zeynep Yapılandırma Dosyası]]
