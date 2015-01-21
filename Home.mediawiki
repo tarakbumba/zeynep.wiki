@@ -2,13 +2,13 @@
 === What is Zeynep? ===
 Zeynep is a bash script that builds rpm packages in a clean chroot environment for Mageia GNU/Linux.
 
-== What is an rpm package? ==
+=== What is an rpm package? ===
 RPM is a package management system for *nix operating systems. It can installs, upgrades, removes software provided in rpm package format (*.rpm). A rpm package is a container of a set of files those included sbut not limited to software binaries and libraries. Rpm packages, while installing, copies files of software needed to run, contains dependencies information, information for itself and what it is copying into system etc.
 
-== What is Mageia GNU/Linux? ==
+=== What is Mageia GNU/Linux? ===
 [http://www.mageia.org Mageia] is a GNU/Linux-based, Free Software operating system.It is a community project, supported by a nonprofit organization of elected contributors.
 
-== What is a chroot environment? ==
+=== What is a chroot environment? ===
 A chroot on Unix operating systems is an operation that changes the apparent root directory for the current running process and its children. A program that is run in such a modified environment cannot name (and therefore normally not access) files outside the designated directory tree. The term "chroot" may refer to the chroot system call or the chroot wrapper program. The modified environment is called a "chroot jail". (from [http://en.wikipedia.org/wiki/Chroot Wikipedia article])
 
 For usage of Zeynep, chroot means that a test environment can be set up in system that would otherwise be too risky to deploy on a production system. 
