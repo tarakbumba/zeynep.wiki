@@ -1,4 +1,4 @@
-== Information ==
+== General Information ==
 === What is Zeynep? ===
 Zeynep is a bash script that builds rpm packages in a clean chroot environment for Mageia GNU/Linux.
 
@@ -12,3 +12,48 @@ RPM is a package management system for *nix operating systems. It can installs, 
 A chroot on Unix operating systems is an operation that changes the apparent root directory for the current running process and its children. A program that is run in such a modified environment cannot name (and therefore normally not access) files outside the designated directory tree. The term "chroot" may refer to the chroot system call or the chroot wrapper program. The modified environment is called a "chroot jail". (from [http://en.wikipedia.org/wiki/Chroot Wikipedia article])
 
 For usage of Zeynep, chroot means that a test environment can be set up in system that would otherwise be too risky to deploy on a production system. 
+
+=== Why should i build rpm packages in a chroot environment rather than my actual system? ===
+A chroot environment provides a jail system in your computer. Operations in chroot envrionment don't interfere with your actual installed system. Thus, a chroot environment doesn't effected from your installed software and libraries. Consider that, you installed a foo package which is both provided by Core and Tainted repos. Foo package in Core repo does not contain property/not freely redistributed features but a foo package from Tainted repo may include property features and libraries. So, if you have installed foo from Tainted repository on your actual system; created rpm packages may depend on it and can not be redistributed like other packages in Core repo. Even you don't want your package to be like that. Building in a chroot environment ensures that your rpm package use only foo package from Core.
+
+Also, dependency resolution; finding build required packages could be a hell without a clean chroot environment. Consider that you' ve installed a development library package (say foo-devel) to your actual system a while ago and you've forgotten this. If you build your rpm package on your actual system, it may use foo-devel headers and you probably will not include this foo-devel in your BuildRequires line in rpm specfile. So, installation of your rpm package will fail for other users. Chroot environment usage prevents this issue.
+
+=== Why do you need Zeynep? Other utilites can not do what Zeynep does? ===
+Well, of course i know there are [https://wiki.mageia.org/en/Iurt iurt], [https://launchpad.net/aum aum], [https://code.google.com/p/package-build-service/ aum++] and [https://bitbucket.org/xxblx/mageia-chroot mageia-chroot-scripts]. They basically do what Zeynep does, building rpms, but either with a different purpose in mind or not enough for me.
+
+==== Why not Iurt? ====
+First of all, iur is written for an automatic rebuild system. Mageia build infrastructure uses iurt and it well does its job. But i found that it is rather difficult to use it.
+
+* Iurt' s documentation is not very explanatory and easy to understand by me. This should be a problem for others as well that aum, aum++ and mageia-chroot-scripts are created by their respective authors.
+* Iurt uses a full Mageia repository mirror as rpm cache (to save bandwith and time) via urpmi-proxy that requires several GBs of disk space. I don't need like this as i mostly rebuild MATE Desktop packages on my system and need only dependency packages for Mate.
+* Iurt is written in perl and i fairly do not know Perl. Modifying the iurt code was beyond my capabilities.
+
+Zeynep is written in bash, many Mageia users can understand and modify, have easy to understand options/documentation; easy to use, does not require full Mageia mirror.
+
+==== Why not Aum (++) ? ====
+I' ve used aum and it does its job fairly well. But was not enough for me;
+* Aum can not use a rpm cache. It always downloads build dependencies over and over again even you try to build same srpm several times.
+* Aum requires all needed options to be typed at commandline. Have no configuration file.
+* Aum can't run external commands after/before package building itself. You should wait aum finishes its job and type whatever you need to run at commandline
+* You can not enable Nonfree, Tainted or Backports repositories to install build dependencies for srpm. Sometimes, a nonfree srpm needs Nonfree repository enabled.
+* Aum consists of two main Perl scripts, aum and genchroot-tarball. User should either use genchroot-tarball to create a chroot tarball or use aum to build packages.
+* Aum needs a previously created chroot tarball to run, without it you can not use aum.
+* Aum can not delete automatically older rpms in upload directory.
+* Aum does not have a localization support. Even 0.3 version of aum in Launchpad can not be understand non Russian user.
+
+==== Why not mageia-chroot-tarballs ? ====
+It is not a complete set of tools and should be developed further. It does not provide what zeynep provides for me.
+
+== Zeynep Futures ==
+Zeynep can;
+* Create a clean chroot environment and compress it as a xz compressed tarball for future uses.
+* Operate without a chroot-tarball (implemented in 1.1.x versions)
+* Use a rpm cache. Meaning that, downloaded rpm files for either chroot creation or package building stored in a user defined directory for future uses. This saves bandwidth and time.
+* Can take options and arguments from configuration files (~/.config/zeynep/zeynep-mageia_version.conf or /etc/zeynep.conf). So, a user may not need to type every option and directory needed for zeynep to run.
+* Can use a basic plugin system set in configuration files. For now it sources user defined functions from configuration files and runs them either just before package building or just after package building.
+* Have full localization support as gettext translation catalogs.
+* Can automatically upload created rpms in a user defined directory, can sign them and can create hdlists for them.
+* Easly understandable for most GNU/Linux users; because it is written in bash.
+* Requires a few dependencies which should already in users system (like rpm, urpmi, sed etc.)
+
+== Zeynep Usage ==
