@@ -57,3 +57,32 @@ Zeynep can;
 * Requires a few dependencies which should already in users system (like rpm, urpmi, sed etc.)
 
 == Zeynep Usage ==
+As of version 1.1.0; zeynep does not need to use a chroot-tarball. But it is advised you that create a chroot-tarball to save time/bandwidth for future uses.
+
+Usage is simple: 
+ zeynep [gCTNvVlSGhzZ] -[mDdcMnuaUtp] @argument -s srpm_file
+
+=== Options ===
+;'''-g'''
+
+  Use this option to create chroot-tarballs. As of zeynep version 1.1.0; this option is not mandatory. This option takes no arguments.
+
+;'''-m''' '''<mageia_version>'''
+
+  You should set the Mageia version which rpms or chroot-tarball are created for. If this option not set zeynep will default to Cauldron.
+
+; '''-t''' '''path''' 
+  While this option is not mandatory for zeynep to build packages; it is mandatory for creating chroot-tarballs. This option defines where created chroot-tarballs will be uploaded.
+
+;'''-D''' '''path'''
+  This option is not mandatory. If you want to use "path" temporarily for chroot creation then set this path. If you don't use this option zeynep will use your $TMPDIR (mostly /tmp). This option is handy if you use your ram as /tmp directory. But may be harmful; because zeynep operates in sudo mode for most actions (creating chroot directory, installing rpms, mounting necessary directories etc.) and you may have difficulties to access your "path" after zeynep finishes.
+
+;'''-p''' '''<rpm_packages>'''
+  You can also install rpms into chroot environment other than default ones. These installations will be compressed along with chroot env.
+
+  Default packages which zeynep automatically installs are: ''basesystem-minimal locales rpm-build rpm-mageia-setup-build sudo urpmi rpm-sign curl''. Also zeynep will search for locales-* packages installed on your actual system and installs them as well. Reason is without system locales installed in chroot environment, you would see unlocalized messages from urpmi and rpm-build when package building.
+
+
+
+===Generating Chroot Tarballs ===
+You can create a xz compressed tarball from a clean chroot environment using "-g" option. To do this you should also set below paths and arguments either at commandline or in configuration file:
