@@ -29,11 +29,15 @@ Usage is simple:
 :This option is not mandatory; if you don't use this option zeynep will use "MIRRORLIST" to set distrib media source.
 
 ;'''-c''' '''<nowiki><</nowiki>path<nowiki>></nowiki>'''
-:You can use a rpm cache with zeynep to save time and bandwidth. A rpm cache is a directory that holds downloaded rpm packages previously. Zeynep simply mounts this directory as "''/var/cache/urpmi/rpms''" in chroot environment. Zeynep will set urpmi to not clean this cache after operation finished. Along with "-C" option (usage of rpm-tidy utility); you should have always most recent version of rpm packages in this directory. 
+:You can use a rpm cache with zeynep to save time and bandwidth. A rpm cache is a directory that holds downloaded rpm packages previously. Zeynep simply mounts this directory as "''/var/cache/urpmi/rpms''" in chroot environment. Zeynep will set urpmi to not clean this cache after operation finished. Along with "-C" option (usage of rpm-tidy utility); you should have always most recent version of rpm packages in this directory.
+
+:If your path for cache is separate into directories for different mageia versions and archs you should also set exact path for this path uri.
+
+:As of zeynep version 1.1.0 you can also use $mga_version and $arch variables in your path uri. E.g. ''/home/user/cache/$mga_version/$arch''. Notice that you <strong>must</strong> put your path uri into single quotes ('''<nowiki>'</nowiki>''')
 
 :While using this option with "-C" option combined, <u>be sure that you have seperate cache directories for i586 and x86_64 arch packages</u>. Because, rpm-tidy calculates x86_64 packages as most recent versions over i586 ones and delete i586 one of the same package-version-release. It is advised that not to put both arch packages in the same directory. Zeynep will test this and if it finds both arch packages in cache directory it disables rpm-tidy usage.
 
-;'''-a''' '''<nowiki><</nowiki>i586/x86_64/both<nowiki>></nowiki>'''
+;'''-a'''     '''<nowiki><</nowiki>i586/x86_64/both<nowiki>></nowiki>'''
 :You can set which architecture is used for chroot-tarball creation or packages. You have only one choice if you are a 32bit system: i586. 
 
 :If you' re on a 64bit system, you can set this option with i586, x86_64 or "both".
@@ -42,9 +46,13 @@ Usage is simple:
 
 :Zeynep checks your system architecture and if you try to build a x86_64 package on a 32bit system it automatically sets arch to i586. You should be aware of that no one can build x86_64 package on a 32bit system.
 
-
 ;'''-z''' '''
 :You can also force zeynep not to use your distrib media source setting. You may prefer to set disrib media source in [[Zeynep Configuration File]] but somehow your mirror (disrib media source) is broken. This option comes to your hand. By using this option zeynep will use "MIRRORLIST" instead of your preferred URL mirrror.
+
+;'''-M'''     '''<nowiki><</nowiki>URL/to/mageia/distrib/mageia-version/architecture<nowiki>></nowiki>'''
+:You can use additional urpmi source medias with zeynep. You should provide path/URL of your media source with this option. Notice that this URL/Path is compeletly different with "-d" option usage. You should also set mageia version and arch (i586 or x86_64) within URL/Path.
+
+:As of Zeynep version 1.1.0 you can use $mga_version and $arch variables within this option at URL/Path. In this case you <strong>must</strong> set the URL/Path in single quotes ('''<nowiki>'</nowiki>''').
 
 ===Generating Chroot Tarballs ===
 You can create a xz compressed tarball from a clean chroot environment using "-g" option. To do this you should also set below paths and arguments either at commandline or in configuration file:
